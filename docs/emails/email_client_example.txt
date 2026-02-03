@@ -1,0 +1,17 @@
+Objet: Confirmation de votre demande de collecte #REQ-2024-001
+
+Bonjour Sophie,
+
+Votre demande de collecte a bien ete enregistree.
+
+Numero de demande: REQ-2024-001
+Date: 2024-06-12 09:30
+Adresse: 12 rue de la Paix, 75002 Paris, France
+GPS: 48.8686, 2.3309
+
+Inventaire:
+- Chemise (x3) - Repassage
+- Veste (x1) - Nettoyage a sec
+
+Merci pour votre confiance,
+L'equipe Pressing Collecte
