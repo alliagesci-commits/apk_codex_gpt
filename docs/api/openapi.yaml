@@ -1,0 +1,188 @@
+openapi: 3.0.3
+info:
+  title: Pressing Collecte API
+  version: 0.1.0
+servers:
+  - url: http://localhost:8080
+paths:
+  /auth/register:
+    post:
+      summary: Inscription client
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+  /auth/login:
+    post:
+      summary: Connexion client
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+  /requests:
+    post:
+      summary: Creer une demande de collecte
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PickupRequestPayload'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PickupRequestSummary'
+    get:
+      summary: Historique client
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PickupRequestSummary'
+  /admin/requests:
+    get:
+      summary: Liste admin des demandes
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PickupRequestSummary'
+  /admin/requests/{id}/status:
+    patch:
+      summary: Mise a jour du statut
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusUpdate'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PickupRequestSummary'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [name, phone, email, password]
+      properties:
+        name: { type: string }
+        phone: { type: string }
+        email: { type: string }
+        password: { type: string }
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string }
+        password: { type: string }
+    AuthResponse:
+      type: object
+      properties:
+        token: { type: string }
+        userId: { type: string }
+    GeoLocation:
+      type: object
+      properties:
+        latitude: { type: number, format: double }
+        longitude: { type: number, format: double }
+    Address:
+      type: object
+      properties:
+        label: { type: string }
+        city: { type: string }
+        postalCode: { type: string }
+        country: { type: string }
+    InventoryItem:
+      type: object
+      required: [type, quantity, treatment]
+      properties:
+        type: { type: string }
+        quantity: { type: integer }
+        treatment: { type: string }
+        notes: { type: string }
+    PickupRequestPayload:
+      type: object
+      required: [items, pickupDate]
+      properties:
+        location:
+          $ref: '#/components/schemas/GeoLocation'
+        address:
+          $ref: '#/components/schemas/Address'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryItem'
+        pickupDate: { type: string }
+    PickupRequestSummary:
+      type: object
+      properties:
+        id: { type: string }
+        customerId: { type: string }
+        status: { type: string }
+        createdAt: { type: string }
+        location:
+          $ref: '#/components/schemas/GeoLocation'
+        address:
+          $ref: '#/components/schemas/Address'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryItem'
+        pickupDate: { type: string }
+    StatusUpdate:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string }

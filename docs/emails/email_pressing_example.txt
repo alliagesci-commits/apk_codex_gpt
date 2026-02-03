@@ -1,0 +1,16 @@
+Objet: Nouvelle collecte #REQ-2024-001
+
+Nouvelle demande de collecte recu.
+
+Client: Sophie Martin
+Telephone: 06 12 34 56 78
+Email: sophie.martin@example.com
+
+Adresse: 12 rue de la Paix, 75002 Paris, France
+GPS: 48.8686, 2.3309
+
+Inventaire:
+- Chemise (x3) - Repassage
+- Veste (x1) - Nettoyage a sec
+
+Date demandee: 2024-06-12 09:30
